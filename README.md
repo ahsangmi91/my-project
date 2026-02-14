@@ -1,34 +1,62 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## PediaAssist (MERN starter)
 
-## Getting Started
+This repository now includes an MVP foundation for a pediatric decision-support application:
 
-First, run the development server:
+- **Frontend (Next.js + React + Tailwind):** quick medicine dose calculator and infant formula finder.
+- **Backend (Express + MongoDB):** API endpoints to store and search pediatric resources (medicines, formulas, guidelines).
+
+> ⚠️ Clinical note: This app is an educational starter and **not** a replacement for hospital protocols or clinical judgment.
+
+## Project structure
+
+- `app/` – frontend pages (Next.js app router)
+- `server/` – Express + MongoDB API
+
+## Run frontend
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Frontend starts at `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run backend
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+cd server
+npm install
+cp .env.example .env
+npm run dev
+```
 
-## Learn More
+Backend starts at `http://localhost:5000`.
 
-To learn more about Next.js, take a look at the following resources:
+## API endpoints
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `GET /api/health` – health check
+- `GET /api/resources?query=...&type=medicine|formula|guideline` – list/search resources
+- `POST /api/resources` – create a new resource
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Example payload:
 
-## Deploy on Vercel
+```json
+{
+  "title": "Paracetamol",
+  "type": "medicine",
+  "tags": ["fever", "analgesic"],
+  "summary": "First-line for mild pain and fever.",
+  "data": {
+    "doseMgPerKg": 15,
+    "maxDailyDoseMg": 4000
+  }
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Suggested next features
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+1. Authentication and role-based access (doctor, nurse, admin).
+2. Drug interaction warnings.
+3. Growth-chart percentile calculator (WHO standards).
+4. PDF export for parent counseling instructions.
+5. Audit logging for medico-legal traceability.
